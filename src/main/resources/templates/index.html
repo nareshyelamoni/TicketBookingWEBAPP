@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Booking Application</title>
+</head>
+<body>
+
+    <h1 align="center">Ticket Booking System</h1>
+
+    <h3 align="center" style="color:green"
+        th:if="${ticketNumber != null}">
+        Ticket booked successfully!
+        Your Ticket Number:
+        <span th:text="${ticketNumber}"></span>
+    </h3>
+
+    <form th:action="@{/book-ticket}"
+          th:object="${passenger}" method="post">
+
+        <table align="center" cellpadding="10">
+
+            <tr>
+                <td>Passenger ID:</td>
+                <td><input type="number" th:field="*{pid}" required></td>
+            </tr>
+
+            <tr>
+                <td>Passenger Name:</td>
+                <td><input type="text" th:field="*{name}" required></td>
+            </tr>
+
+            <tr>
+                <td>Departure:</td>
+                <td><input type="text" th:field="*{depature}" required></td>
+            </tr>
+
+            <tr>
+                <td>Arrival:</td>
+                <td><input type="text" th:field="*{arrival}" required></td>
+            </tr>
+
+            <tr>
+                <td>Date of Journey:</td>
+                <td><input type="text" th:field="*{dateOfJourney}" required></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Book Ticket">
+                    <input type="reset" value="Clear">
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+    <div align="center">
+        <a th:href="@{/ticket-form}">Get Ticket Details</a>
+    </div>
+
+</body>
+</html>

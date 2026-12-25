@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Information</title>
+</head>
+<body>
+
+    <h1 align="center">Ticket Information</h1>
+
+    <table align="center" border="1" cellpadding="10"
+           th:if="${ticket != null}">
+
+        <tr>
+            <th>Ticket Number</th>
+            <td th:text="${ticket.ticketNumber}"></td>
+        </tr>
+
+        <tr>
+            <th>Passenger Name</th>
+            <td th:text="${ticket.name}"></td>
+        </tr>
+
+        <tr>
+            <th>Departure</th>
+            <td th:text="${ticket.depature}"></td>
+        </tr>
+
+        <tr>
+            <th>Arrival</th>
+            <td th:text="${ticket.arrival}"></td>
+        </tr>
+
+        <tr>
+            <th>Date of Journey</th>
+            <td th:text="${ticket.dateOfJourney}"></td>
+        </tr>
+
+        <tr>
+            <th>Ticket Status</th>
+            <td th:text="${ticket.status}"></td>
+        </tr>
+
+    </table>
+
+    <h3 align="center" style="color:red"
+        th:if="${ticket == null}">
+        Ticket Not Found!
+    </h3>
+
+    <br>
+
+    <div align="center">
+        <a th:href="@{/ticket-form}">Search Another Ticket</a>
+        <br><br>
+        <a th:href="@{/passenger-form}">Book New Ticket</a>
+    </div>
+
+</body>
+</html>
